@@ -24,7 +24,8 @@ const NAV_GROUPS = [
     group: 'ACTION & VALIDATION',
     items: [
       { href: '/field-dispatch', icon: '👷', label: 'Field Crew Dispatch', sub: 'Ground Verification' },
-      { href: '/simulation', icon: '🧪', label: 'Hydraulic Sandbox', sub: 'FAVAD Pressure What-If' },
+      { href: '/simulation', icon: '🧪', label: 'Leak Simulation', sub: 'Inject · Detect · Isolate · Reroute' },
+      { href: '/model', icon: '🧠', label: 'AI Model & Data', sub: 'Dataset · Training · Validation' },
       { href: '/impact', icon: '📊', label: 'Impact & ESG Analytics', sub: 'Verified Water Saved' },
       { href: '/data-quality', icon: '📡', label: 'Meter Data Quality', sub: 'Telemetry Health & Lag' },
     ],
@@ -58,7 +59,7 @@ export default function Sidebar() {
             Aqua<span className="text-cyan-400">Sentry</span>
           </div>
           <div className="text-[9px] font-mono font-bold text-cyan-400/80 tracking-widest uppercase">
-            MANTHAN 2.0 • CH-06
+            HYDERABAD · HMWSSB PILOT
           </div>
         </div>
       </div>
@@ -68,13 +69,13 @@ export default function Sidebar() {
         <div className="flex items-center justify-between text-[10px]">
           <span className="flex items-center gap-1.5 font-bold text-emerald-400">
             <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
-            DMA SCADA ONLINE
+            PILOT ONLINE
           </span>
           <span className="font-mono text-cyan-300">{time}</span>
         </div>
         <div className="text-[10px] text-blue-300/80 mt-1 flex justify-between">
-          <span>Bangalore Grid</span>
-          <span className="text-cyan-400 font-bold">450.8 km</span>
+          <span>HMWSSB Hyderabad pilot</span>
+          <span className="text-cyan-400 font-bold">454.5 km pilot mains</span>
         </div>
       </div>
 
@@ -115,7 +116,7 @@ export default function Sidebar() {
         <div className="p-2.5 rounded-xl bg-blue-950/30 border border-blue-900/50">
           <div className="flex justify-between text-[10px] font-bold mb-1">
             <span className="text-blue-300">Target NRW</span>
-            <span className="text-orange-400">Current: 22.4%</span>
+            <span className="text-orange-400">City: ~35% · Target: 15%</span>
           </div>
           <div className="w-full bg-blue-950 h-1.5 rounded-full overflow-hidden">
             <div className="bg-gradient-to-r from-emerald-400 via-amber-400 to-rose-500 h-full w-[65%]" />

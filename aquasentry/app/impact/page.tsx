@@ -8,12 +8,12 @@ import {
 
 function genMonthly() {
   const months = ['Jun 25', 'Jul 25', 'Aug 25', 'Sep 25', 'Oct 25', 'Nov 25'];
-  const baseNRW = [27.8, 26.5, 25.1, 23.8, 22.4, 22.4];
+  const baseNRW = [35.0, 33.8, 32.4, 31.1, 30.2, 29.6]; // pilot trajectory, modelled
   return months.map((month, i) => ({
     month,
     nrw_pct: baseNRW[i] + (Math.random() - 0.5) * 0.5,
-    supply_ML: parseFloat((95 + Math.random() * 4).toFixed(1)),
-    billed_ML: parseFloat((95 * (1 - baseNRW[i] / 100) + Math.random() * 2).toFixed(1)),
+    supply_ML: parseFloat((72.3 + Math.random() * 2).toFixed(1)),
+    billed_ML: parseFloat((72.3 * (1 - baseNRW[i] / 100) + Math.random()).toFixed(1)),
     water_recovered_ML: parseFloat((i * 1.3 + 0.8 + Math.random() * 0.4).toFixed(1)),
     revenue_saved_lakh: parseFloat(((i * 1.3 + 0.8) * 8.5 / 100000 * 30000).toFixed(1)),
     interventions: 3 + i * 1.5 + Math.floor(Math.random() * 3),
@@ -25,12 +25,12 @@ function genMonthly() {
 const MONTHLY = genMonthly();
 
 const ZONE_RECOVERY = [
-  { zone: 'Rajajinagar', recovered: 3.2, potential: 5.1, color: '#ff3366' },
-  { zone: 'Jayanagar', recovered: 2.8, potential: 4.6, color: '#ff6b35' },
-  { zone: 'Hebbal', recovered: 2.1, potential: 4.0, color: '#ffd700' },
-  { zone: 'Yelahanka', recovered: 1.8, potential: 3.8, color: '#00d4ff' },
-  { zone: 'Koramangala', recovered: 1.4, potential: 2.4, color: '#00ff88' },
-  { zone: 'Marathahalli', recovered: 1.4, potential: 2.5, color: '#8bb8d4' },
+  { zone: 'Malakpet–Yakutpura', recovered: 1.1, potential: 2.3, color: '#ff3366' },
+  { zone: 'Old City–Charminar', recovered: 1.0, potential: 2.8, color: '#ff6b35' },
+  { zone: 'Secunderabad', recovered: 0.7, potential: 2.5, color: '#ffd700' },
+  { zone: 'Kukatpally–KPHB', recovered: 0.5, potential: 3.0, color: '#00d4ff' },
+  { zone: 'HITEC City–Madhapur', recovered: 0.3, potential: 1.9, color: '#00ff88' },
+  { zone: 'Uppal–Tarnaka', recovered: 0.3, potential: 3.1, color: '#8bb8d4' },
 ];
 
 const INTERVENTION_TYPES = [
@@ -49,16 +49,16 @@ export default function ImpactPage() {
       {/* Header */}
       <div className="mb-6">
         <h1 className="text-2xl font-black text-white tracking-tight">Impact Analytics</h1>
-        <p className="text-sm text-blue-400 mt-0.5">Tracking water recovered, revenue saved and community outcomes · Jun–Nov 2025</p>
+        <p className="text-sm text-blue-400 mt-0.5">Modelled pilot impact over 6 months — what fixing the top DMAs first would recover. Not yet field-verified.</p>
       </div>
 
       {/* Top KPIs */}
       <div className="grid grid-cols-2 lg:grid-cols-6 gap-4 mb-6">
         {[
-          { label: 'Water Recovered', value: '12.7', unit: 'ML', color: '#00ff88', sub: 'This period' },
-          { label: 'Revenue Saved', value: '₹39.4', unit: 'L', color: '#00d4ff', sub: 'INR Lakhs' },
+          { label: 'Pilot Water Recovered', value: '3.9', unit: 'MLD', color: '#34d399', sub: 'Modelled pilot outcome' },
+          { label: 'Value Recovered', value: '₹2.3', unit: 'Cr/yr', color: '#38bdf8', sub: 'At ₹16/KL blended' },
           { label: 'Total Interventions', value: '47', unit: '', color: '#ffd700', sub: 'Field actions' },
-          { label: 'NRW Reduction', value: '5.4', unit: 'pts', color: '#ff3366', sub: '27.8% → 22.4%' },
+          { label: 'Pilot NRW Reduction', value: '5.4', unit: 'pts', color: '#f87171', sub: '35.0% → 29.6% (modelled)' },
           { label: 'Avg Response Time', value: '18.4', unit: 'hrs', color: '#ff6b35', sub: 'Was 42 hrs' },
           { label: 'Vulnerable Zones', value: '3', unit: '', color: '#00d4ff', sub: 'Addressed' },
         ].map(m => (
@@ -205,7 +205,7 @@ export default function ImpactPage() {
           <h2 className="font-bold text-blue-100 mb-4">Community & Equity Impact</h2>
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-4">
             {[
-              { title: 'Vulnerable Zones Prioritised', value: '3 of 3', desc: 'Rajajinagar, Jayanagar, Hebbal — high vulnerability scores included in top 3 priorities', color: '#ff6b35', icon: '🏘️' },
+              { title: 'Vulnerable Zones Prioritised', value: '3 of 3', desc: 'Old City–Charminar, Malakpet–Yakutpura, Secunderabad — oldest mains, highest vulnerability, ranked first', color: '#ff6b35', icon: '🏘️' },
               { title: 'Low-Complaint Areas Covered', value: '5 zones', desc: 'AquaSentry surface hidden losses in areas without active customer complaints', color: '#ffd700', icon: '📢' },
               { title: 'Households Served Fairer', value: '28,700', desc: 'Households in high-vulnerability zones now have equal investigation priority', color: '#00d4ff', icon: '👥' },
               { title: 'Response Time Equity', value: '+56%', desc: 'Historically underserved areas now receive faster response times vs complaint-led model', color: '#00ff88', icon: '⚖️' },

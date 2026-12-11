@@ -5,7 +5,7 @@ color 0B
 echo.
 echo  ╔═══════════════════════════════════════════╗
 echo  ║   AquaSentry - AI Water Intelligence     ║
-echo  ║   MANTHAN 2.0 - Challenge 06             ║
+echo  ║   Hyderabad AI Open Innovation Hackathon - Water Loss             ║
 echo  ╚═══════════════════════════════════════════╝
 echo.
 echo  Starting services...

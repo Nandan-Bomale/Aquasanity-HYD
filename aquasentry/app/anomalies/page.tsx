@@ -45,10 +45,10 @@ function generateZoneData(zoneId: string, baseLoss: number, hasLeakEvent: boolea
 }
 
 const ZONES = [
-  { id: 'Z-003', name: 'Jayanagar', baseLoss: 18, hasLeak: true, anomalyCount: 4, precision: 0.82, recall: 0.79 },
-  { id: 'Z-007', name: 'Rajajinagar', baseLoss: 22, hasLeak: true, anomalyCount: 6, precision: 0.78, recall: 0.83 },
-  { id: 'Z-005', name: 'Hebbal', baseLoss: 15, hasLeak: false, anomalyCount: 3, precision: 0.85, recall: 0.72 },
-  { id: 'Z-004', name: 'Yelahanka', baseLoss: 12, hasLeak: false, anomalyCount: 2, precision: 0.80, recall: 0.76 },
+  { id: 'Z-003', name: 'Old City–Charminar', baseLoss: 44.6, hasLeak: true, anomalyCount: 4, precision: 0.558, recall: 0.556 },
+  { id: 'Z-007', name: 'Malakpet–Yakutpura', baseLoss: 41.3, hasLeak: true, anomalyCount: 6, precision: 0.558, recall: 0.556 },
+  { id: 'Z-005', name: 'Secunderabad', baseLoss: 36.4, hasLeak: false, anomalyCount: 3, precision: 0.558, recall: 0.556 },
+  { id: 'Z-004', name: 'Kukatpally–KPHB', baseLoss: 31.2, hasLeak: false, anomalyCount: 2, precision: 0.558, recall: 0.556 },
 ];
 
 const LOSS_TYPES = [
@@ -110,12 +110,12 @@ export default function AnomalyPage() {
       <div className="flex items-center justify-between mb-6">
         <div>
           <h1 className="text-2xl font-black text-white tracking-tight">AI Anomaly Detection</h1>
-          <p className="text-sm text-blue-400 mt-0.5">Isolation Forest · 90-day rolling window · Multi-variate signals</p>
+          <p className="text-sm text-blue-400 mt-0.5">Pilot DMA telemetry (modelled) · measured model performance on held-out time — full methodology on the AI Model & Data page</p>
         </div>
         <div className="flex items-center gap-2 px-4 py-2 rounded-xl" style={{ background: 'rgba(0,212,255,0.08)', border: '1px solid rgba(0,212,255,0.2)' }}>
           <span className="text-xs text-blue-400">Model:</span>
           <span className="text-xs font-bold text-cyan-300">Isolation Forest</span>
-          <span className="text-xs text-blue-400 ml-2">Contamination: 10%</span>
+          <span className="text-xs text-blue-400 ml-2">Test F1 55.7% cold-start · 91.6% after field labels</span>
         </div>
       </div>
 
@@ -128,7 +128,7 @@ export default function AnomalyPage() {
             <div className="text-sm font-bold text-blue-100 mb-1">{z.name}</div>
             <div className="flex items-center justify-between">
               <span className="text-xs text-blue-400">{z.anomalyCount} anomalies</span>
-              <span className="text-xs font-semibold text-orange-400">{z.baseLoss + 10}% avg NRW</span>
+              <span className="text-xs font-semibold text-orange-400">{z.baseLoss}% NRW</span>
             </div>
           </button>
         ))}
@@ -140,8 +140,8 @@ export default function AnomalyPage() {
           { label: 'Days Analysed', value: '90', color: '#00d4ff' },
           { label: 'Anomalies Detected', value: String(selectedZone.anomalyCount), color: '#ff3366' },
           { label: 'Anomaly Rate', value: `${(selectedZone.anomalyCount / 90 * 100).toFixed(1)}%`, color: '#ff6b35' },
-          { label: 'Precision', value: `${(selectedZone.precision * 100).toFixed(0)}%`, color: '#00ff88' },
-          { label: 'Recall', value: `${(selectedZone.recall * 100).toFixed(0)}%`, color: '#ffd700' },
+          { label: 'IF Precision (test)', value: '55.8%', color: '#34d399' },
+          { label: 'IF Recall (test)', value: '55.6%', color: '#fbbf24' },
         ].map(m => (
           <div key={m.label} className="glass-card p-4 text-center">
             <div className="text-2xl font-black" style={{ color: m.color }}>{m.value}</div>

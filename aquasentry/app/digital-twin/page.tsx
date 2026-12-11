@@ -17,7 +17,7 @@ interface PipeModel {
 const PIPE_OPTIONS: PipeModel[] = [
   {
     id: 'P-103',
-    name: 'Jayanagar Trunk Main (Segment P-103)',
+    name: 'Old City–Charminar Trunk Main (Segment P-103)',
     material: 'Asbestos Cement (AC)',
     diameterMm: 200,
     nominalThicknessMm: 14.5,
@@ -25,11 +25,11 @@ const PIPE_OPTIONS: PipeModel[] = [
     basePressureBar: 2.1,
     flowMps: 1.45,
     defaultDefect: 'crack',
-    zone: 'Zone 3 (Jayanagar)',
+    zone: 'Zone 3 (Old City–Charminar)',
   },
   {
     id: 'P-104',
-    name: 'Rajajinagar Feed Line (Segment P-104)',
+    name: 'Malakpet–Yakutpura Feed Line (Segment P-104)',
     material: 'Pit Cast Iron (CI)',
     diameterMm: 150,
     nominalThicknessMm: 12.0,
@@ -37,11 +37,11 @@ const PIPE_OPTIONS: PipeModel[] = [
     basePressureBar: 1.9,
     flowMps: 1.15,
     defaultDefect: 'pinhole',
-    zone: 'Zone 7 (Rajajinagar)',
+    zone: 'Zone 7 (Malakpet–Yakutpura)',
   },
   {
     id: 'P-101',
-    name: 'Koramangala-Whitefield Interlink (P-101)',
+    name: 'HITEC City–Madhapur-Gachibowli–Financial District Interlink (P-101)',
     material: 'Grey Cast Iron',
     diameterMm: 300,
     nominalThicknessMm: 16.0,
@@ -49,11 +49,11 @@ const PIPE_OPTIONS: PipeModel[] = [
     basePressureBar: 2.8,
     flowMps: 1.82,
     defaultDefect: 'joint',
-    zone: 'Zone 1 (Koramangala)',
+    zone: 'Zone 1 (HITEC City–Madhapur)',
   },
   {
     id: 'P-105',
-    name: 'Hebbal Distribution Feeder (P-105)',
+    name: 'Secunderabad Distribution Feeder (P-105)',
     material: 'Ductile Iron (DI)',
     diameterMm: 350,
     nominalThicknessMm: 13.5,
@@ -61,7 +61,7 @@ const PIPE_OPTIONS: PipeModel[] = [
     basePressureBar: 3.4,
     flowMps: 2.1,
     defaultDefect: 'none',
-    zone: 'Zone 5 (Hebbal)',
+    zone: 'Zone 5 (Secunderabad)',
   },
 ];
 

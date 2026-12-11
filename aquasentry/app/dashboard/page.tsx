@@ -15,31 +15,28 @@ import {
   Pie,
   Cell,
 } from 'recharts';
+import { CITY, DMAS, PILOT } from '@/lib/hyderabad';
 
-const ZONES = [
-  { id: 'Z-001', name: 'Koramangala', lat: 12.9279, lng: 77.6271, households: 12400, vulnerability: 0.3, avg_loss_pct: 14.2, status: 'WARNING', daily_supply_L: 1860000, daily_loss_L: 264120 },
-  { id: 'Z-002', name: 'Whitefield', lat: 12.9698, lng: 77.7499, households: 18700, vulnerability: 0.2, avg_loss_pct: 10.1, status: 'NORMAL', daily_supply_L: 2805000, daily_loss_L: 283305 },
-  { id: 'Z-003', name: 'Jayanagar', lat: 12.9230, lng: 77.5922, households: 9800, vulnerability: 0.6, avg_loss_pct: 31.8, status: 'CRITICAL', daily_supply_L: 1470000, daily_loss_L: 467460 },
-  { id: 'Z-004', name: 'Yelahanka', lat: 13.1004, lng: 77.5963, households: 15200, vulnerability: 0.4, avg_loss_pct: 22.4, status: 'WARNING', daily_supply_L: 2280000, daily_loss_L: 511200 },
-  { id: 'Z-005', name: 'Hebbal', lat: 13.0352, lng: 77.5952, households: 11100, vulnerability: 0.5, avg_loss_pct: 28.6, status: 'CRITICAL', daily_supply_L: 1665000, daily_loss_L: 476190 },
-  { id: 'Z-006', name: 'Electronic City', lat: 12.8458, lng: 77.6624, households: 22000, vulnerability: 0.2, avg_loss_pct: 9.4, status: 'NORMAL', daily_supply_L: 3300000, daily_loss_L: 310200 },
-  { id: 'Z-007', name: 'Rajajinagar', lat: 12.9867, lng: 77.5533, households: 8900, vulnerability: 0.7, avg_loss_pct: 38.2, status: 'CRITICAL', daily_supply_L: 1335000, daily_loss_L: 510270 },
-  { id: 'Z-008', name: 'Marathahalli', lat: 12.9591, lng: 77.6971, households: 16500, vulnerability: 0.3, avg_loss_pct: 13.7, status: 'WARNING', daily_supply_L: 2475000, daily_loss_L: 339075 },
-];
+const ZONES = DMAS.map((z) => ({
+  id: z.id, name: z.name, lat: z.lat, lng: z.lng, households: z.households,
+  vulnerability: z.vulnerability, avg_loss_pct: z.nrw, status: z.status,
+  daily_supply_L: Math.round(z.supplyMLD * 1e6),
+  daily_loss_L: Math.round(z.supplyMLD * 1e6 * z.nrw / 100),
+}));
 
 const ALERTS = [
-  { id: 'ALT-001', zone: 'Jayanagar', type: 'LEAK_SIGNAL', severity: 'CRITICAL', message: 'Night flow 3.1x above baseline — possible main break on Trunk P-103', time: '12 min ago', loss: '480 L/min' },
-  { id: 'ALT-002', zone: 'Rajajinagar', type: 'PRESSURE_DROP', severity: 'HIGH', message: 'Pressure dropped 0.8 bar in 2 hours — investigate service zone P-104', time: '35 min ago', loss: '380 L/min' },
-  { id: 'ALT-003', zone: 'Hebbal', type: 'METER_FAULT', severity: 'HIGH', message: '15 smart meters reporting zero — billing gap 41,000 L today', time: '2 hr ago', loss: '—' },
-  { id: 'ALT-004', zone: 'Yelahanka', type: 'NRW_SPIKE', severity: 'MEDIUM', message: 'NRW exceeded 25% threshold for 3 consecutive diurnal cycles', time: '6 hr ago', loss: '150 L/min' },
+  { id: 'ALT-001', zone: 'Old City–Charminar', type: 'LEAK_SIGNAL', severity: 'CRITICAL', message: 'Night flow 3.1x above baseline — possible main break on Trunk P-103', time: '12 min ago', loss: '640 L/min' },
+  { id: 'ALT-002', zone: 'Malakpet–Yakutpura', type: 'PRESSURE_DROP', severity: 'HIGH', message: 'Pressure dropped 0.8 bar in 2 hours — investigate service zone P-104', time: '35 min ago', loss: '380 L/min' },
+  { id: 'ALT-003', zone: 'Secunderabad', type: 'METER_FAULT', severity: 'HIGH', message: '15 smart meters reporting zero — billing gap 41,000 L today', time: '2 hr ago', loss: '—' },
+  { id: 'ALT-004', zone: 'Kukatpally–KPHB', type: 'NRW_SPIKE', severity: 'MEDIUM', message: 'NRW exceeded 25% threshold for 3 consecutive diurnal cycles', time: '6 hr ago', loss: '150 L/min' },
 ];
 
 function genSeries() {
   return Array.from({ length: 30 }, (_, i) => {
     const d = new Date();
     d.setDate(d.getDate() - 29 + i);
-    const supply = 100 + (Math.sin(i * 0.3) * 3);
-    const billed = 77.6 + (Math.cos(i * 0.3) * 2.5);
+    const supply = CITY.supplyMLD + (Math.sin(i * 0.3) * 45);
+    const billed = CITY.supplyMLD * 0.65 + (Math.cos(i * 0.3) * 35);
     const nrw = ((supply - billed) / supply) * 100;
     return {
       date: d.toLocaleDateString('en-IN', { day: '2-digit', month: 'short' }),
@@ -53,10 +50,10 @@ function genSeries() {
 const SYSTEM_SERIES = genSeries();
 
 const WATER_BALANCE = [
-  { name: 'Billed Auth.', value: 65.6, color: '#00ff88' },
-  { name: 'Unbilled Auth.', value: 4.4, color: '#00d4ff' },
-  { name: 'Physical Mains Loss', value: 18.0, color: '#ff3366' },
-  { name: 'Commercial Meter Loss', value: 12.0, color: '#ff6b35' },
+  { name: 'Billed authorised', value: 61.0, color: '#34d399' },
+  { name: 'Unbilled authorised', value: 4.0, color: '#38bdf8' },
+  { name: 'Real (physical) loss', value: 24.5, color: '#f87171' },
+  { name: 'Apparent (meter/theft) loss', value: 10.5, color: '#fb923c' },
 ];
 
 const ZONE_BAR = ZONES.map((z) => ({
@@ -67,7 +64,7 @@ const ZONE_BAR = ZONES.map((z) => ({
 
 export default function Dashboard() {
   const [mounted, setMounted] = useState<boolean>(false);
-  const [liveNrw, setLiveNrw] = useState<number>(22.4);
+  const [liveNrw, setLiveNrw] = useState<number>(CITY.nrwPct);
 
   useEffect(() => {
     setMounted(true);
@@ -83,14 +80,14 @@ export default function Dashboard() {
       <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-cyan-500/15">
         <div>
           <div className="flex items-center gap-3">
-            <h1 className="text-2xl font-black text-white tracking-tight">Municipal SCADA Operations Overview</h1>
+            <h1 className="text-2xl font-black text-white tracking-tight">Hyderabad Water Operations — HMWSSB Pilot</h1>
             <span className="px-2.5 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 flex items-center gap-1.5">
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
               GRID SYNCHRONIZED
             </span>
           </div>
           <p className="text-xs text-blue-300/80 mt-1">
-            Bangalore City Water Grid • 114,600 Connections • 8 Active District Metered Areas (DMAs)
+            HMWSSB Hyderabad · city supply 2,613 MLD · AquaSentry pilot: 8 DMAs, 114,600 connections (modelled pilot, city figures sourced)
           </p>
         </div>
 
@@ -112,12 +109,12 @@ export default function Dashboard() {
       {/* 8 Metric KPI Cards */}
       <div className="grid grid-cols-2 md:grid-cols-4 gap-4">
         {[
-          { label: 'System Input Volume', val: '100.0', unit: 'MLD', sub: 'Treated Water Input', color: '#00d4ff' },
-          { label: 'Billed Consumption', val: '77.6', unit: 'MLD', sub: 'Revenue Generating', color: '#00ff88' },
-          { label: 'Unaccounted NRW Gap', val: '22.4', unit: 'MLD', sub: 'Physical + Commercial Loss', color: '#ff3366' },
-          { label: 'Revenue Exposure', val: '₹69.4', unit: 'Lakh/day', sub: 'Tariff: ₹8.50/KL', color: '#ff6b35' },
+          { label: 'City System Input', val: '2,613', unit: 'MLD', sub: 'HMWSSB withdrawal (575 MGD)', color: '#38bdf8' },
+          { label: 'Revenue Water', val: '1,698', unit: 'MLD', sub: '65% of input reaches a billed tap', color: '#34d399' },
+          { label: 'Non-Revenue Water', val: '910', unit: 'MLD/day', sub: '~35% lost: leaks + meter/theft', color: '#f87171' },
+          { label: 'Recovery Opportunity', val: '520', unit: 'MLD', sub: 'NRW 35% → 15% ≈ supply for 39 lakh people', color: '#fb923c' },
           { label: 'Active Pipeline Leaks', val: '2 Mains', unit: '', sub: 'P-103 & P-104 Flagged', color: '#ff3366' },
-          { label: 'Recovered This Month', val: '12.7', unit: 'ML', sub: '+18% vs Baseline', color: '#00ff88' },
+          { label: 'Pilot DMA Input', val: String(PILOT.supplyMLD), unit: 'MLD', sub: `${PILOT.pipesKm} km mains · ${PILOT.nrwPct}% pilot NRW`, color: '#34d399' },
           { label: 'Mean Response Time', val: '18.4', unit: 'hrs', sub: 'Down from 42.0 hrs', color: '#ffd700' },
           { label: 'Meter Health Telemetry', val: '91.2%', unit: '', sub: 'Active Reading Feeds', color: '#38bdf8' },
         ].map((k) => (
@@ -183,7 +180,7 @@ export default function Dashboard() {
         <div className="col-span-12 lg:col-span-4 glass-card p-5 rounded-2xl border border-cyan-500/15 bg-[#031629]/80 backdrop-blur-md flex flex-col justify-between">
           <div>
             <h3 className="text-sm font-bold text-white mb-1">Water Loss Breakdown</h3>
-            <p className="text-xs text-blue-400 mb-2">Share of 100 MLD System Input</p>
+            <p className="text-xs text-blue-400 mb-2">Share of Hyderabad's 2,613 MLD system input (split modelled, total sourced)</p>
 
             <div style={{ width: '100%', height: 180 }}>
               {mounted && (
@@ -219,7 +216,7 @@ export default function Dashboard() {
           <div className="flex items-center justify-between mb-4">
             <div>
               <h3 className="text-sm font-bold text-white">NRW Loss Percentage by DMA</h3>
-              <p className="text-xs text-blue-400">Comparing all 8 Bangalore distribution zones</p>
+              <p className="text-xs text-blue-400">Comparing all 8 pilot DMAs — Old City & Malakpet carry the oldest mains</p>
             </div>
             <div className="flex gap-2 text-xs">
               <span className="text-rose-400 font-bold">&gt;25% Critical</span>

@@ -3,14 +3,14 @@ import { useState, useEffect } from 'react';
 import { BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip, ResponsiveContainer, PieChart, Pie, Cell } from 'recharts';
 
 const METER_DATA = [
-  { zone: 'Koramangala', zone_id: 'Z-001', total: 12400, active: 11380, faulty: 320, delayed: 480, no_read: 220, completeness: 91.8, avg_lag: 8.2 },
-  { zone: 'Whitefield',  zone_id: 'Z-002', total: 18700, active: 17842, faulty: 215, delayed: 420, no_read: 223, completeness: 95.4, avg_lag: 5.1 },
-  { zone: 'Jayanagar',   zone_id: 'Z-003', total: 9800,  active: 8428, faulty: 580, delayed: 620, no_read: 172, completeness: 86.0, avg_lag: 24.5 },
-  { zone: 'Yelahanka',   zone_id: 'Z-004', total: 15200, active: 14136, faulty: 420, delayed: 418, no_read: 226, completeness: 93.0, avg_lag: 9.8 },
-  { zone: 'Hebbal',      zone_id: 'Z-005', total: 11100, active: 9435, faulty: 920, delayed: 530, no_read: 215, completeness: 85.0, avg_lag: 32.1 },
-  { zone: 'Electronic City', zone_id: 'Z-006', total: 22000, active: 21384, faulty: 180, delayed: 310, no_read: 126, completeness: 97.2, avg_lag: 3.4 },
-  { zone: 'Rajajinagar', zone_id: 'Z-007', total: 8900,  active: 7210, faulty: 820, delayed: 680, no_read: 190, completeness: 81.0, avg_lag: 41.2 },
-  { zone: 'Marathahalli',zone_id: 'Z-008', total: 16500, active: 15510, faulty: 380, delayed: 420, no_read: 190, completeness: 94.0, avg_lag: 7.6 },
+  { zone: 'HITEC City–Madhapur', zone_id: 'Z-001', total: 12400, active: 11380, faulty: 320, delayed: 480, no_read: 220, completeness: 91.8, avg_lag: 8.2 },
+  { zone: 'Gachibowli–Financial District',  zone_id: 'Z-002', total: 18700, active: 17842, faulty: 215, delayed: 420, no_read: 223, completeness: 95.4, avg_lag: 5.1 },
+  { zone: 'Old City–Charminar',   zone_id: 'Z-003', total: 9800,  active: 8428, faulty: 580, delayed: 620, no_read: 172, completeness: 86.0, avg_lag: 24.5 },
+  { zone: 'Kukatpally–KPHB',   zone_id: 'Z-004', total: 15200, active: 14136, faulty: 420, delayed: 418, no_read: 226, completeness: 93.0, avg_lag: 9.8 },
+  { zone: 'Secunderabad',      zone_id: 'Z-005', total: 11100, active: 9435, faulty: 920, delayed: 530, no_read: 215, completeness: 85.0, avg_lag: 32.1 },
+  { zone: 'LB Nagar–Dilsukhnagar', zone_id: 'Z-006', total: 22000, active: 21384, faulty: 180, delayed: 310, no_read: 126, completeness: 97.2, avg_lag: 3.4 },
+  { zone: 'Malakpet–Yakutpura', zone_id: 'Z-007', total: 8900,  active: 7210, faulty: 820, delayed: 680, no_read: 190, completeness: 81.0, avg_lag: 41.2 },
+  { zone: 'Uppal–Tarnaka',zone_id: 'Z-008', total: 16500, active: 15510, faulty: 380, delayed: 420, no_read: 190, completeness: 94.0, avg_lag: 7.6 },
 ];
 
 const TOTAL_METERS = METER_DATA.reduce((s, z) => s + z.total, 0);

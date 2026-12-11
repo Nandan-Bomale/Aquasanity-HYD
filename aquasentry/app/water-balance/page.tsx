@@ -4,15 +4,15 @@ import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, Cell, PieCha
 
 export default function WaterBalancePage() {
   // Input parameters (in Million Litres per Day - MLD)
-  const [siv, setSiv] = useState<number>(100.0); // System Input Volume
-  const [billedMetered, setBilledMetered] = useState<number>(65.6);
-  const [billedUnmetered, setBilledUnmetered] = useState<number>(2.0);
-  const [unbilledMetered, setUnbilledMetered] = useState<number>(1.4);
-  const [unbilledUnmetered, setUnbilledUnmetered] = useState<number>(3.0);
-  const [unauthorizedConsumption, setUnauthorizedConsumption] = useState<number>(4.8);
-  const [meterErrors, setMeterErrors] = useState<number>(7.2);
-  const [storageOverflow, setStorageOverflow] = useState<number>(1.2);
-  const [tariffPerKl, setTariffPerKl] = useState<number>(8.5); // INR per 1,000 Litres
+  const [siv, setSiv] = useState<number>(2613); // System Input Volume
+  const [billedMetered, setBilledMetered] = useState<number>(1568);
+  const [billedUnmetered, setBilledUnmetered] = useState<number>(130);
+  const [unbilledMetered, setUnbilledMetered] = useState<number>(52);
+  const [unbilledUnmetered, setUnbilledUnmetered] = useState<number>(53);
+  const [unauthorizedConsumption, setUnauthorizedConsumption] = useState<number>(131);
+  const [meterErrors, setMeterErrors] = useState<number>(144);
+  const [storageOverflow, setStorageOverflow] = useState<number>(26);
+  const [tariffPerKl, setTariffPerKl] = useState<number>(16); // INR per 1,000 Litres
 
   // Derived calculations according to IWA Standard
   const authorizedConsumption = billedMetered + billedUnmetered + unbilledMetered + unbilledUnmetered;
@@ -32,8 +32,8 @@ export default function WaterBalancePage() {
 
   // Infrastructure Leakage Index (ILI) calculation
   // ILI = CARL / UARL (Current Annual Real Losses / Unavoidable Annual Real Losses)
-  // For Bangalore 450km network, UARL ~ 4.2 MLD
-  const uarl = 4.2;
+  // UARL estimate for a large intermittent-supply network (modelled)
+  const uarl = 150;
   const ili = parseFloat((realLosses / uarl).toFixed(2));
   const iliRating = ili < 2.0 ? 'Band A (Excellent)' : ili < 4.0 ? 'Band B (Good - Manageable)' : 'Band C (Poor - Action Needed)';
 
@@ -61,7 +61,7 @@ export default function WaterBalancePage() {
             </span>
           </div>
           <p className="text-xs text-blue-300/80 mt-1">
-            Standardized water audit decomposition • Isolating physical infrastructure bursts from commercial billing discrepancies.
+            Hyderabad city audit: 2,613 MLD in, ~35% NRW (sourced). The real/apparent split below is modelled — HMWSSB does not publish it.
           </p>
         </div>
 
@@ -79,7 +79,7 @@ export default function WaterBalancePage() {
         <div className="glass-card p-4">
           <div className="text-[11px] font-semibold text-blue-300 uppercase">System Input Volume (SIV)</div>
           <div className="text-2xl font-black text-cyan-400 mt-1">{siv.toFixed(1)} <span className="text-xs font-normal">MLD</span></div>
-          <div className="text-[10px] text-blue-400/80 mt-1">100,000,000 Litres/Day treated</div>
+          <div className="text-[10px] text-blue-400/80 mt-1">2,613 MLD HMWSSB withdrawal (575 MGD) — sourced</div>
         </div>
 
         <div className="glass-card p-4">
@@ -91,7 +91,7 @@ export default function WaterBalancePage() {
         <div className="glass-card p-4">
           <div className="text-[11px] font-semibold text-blue-300 uppercase">Annual Revenue at Risk</div>
           <div className="text-2xl font-black text-amber-400 mt-1">₹{annualRevenueLossCrore.toFixed(2)} <span className="text-xs font-normal">Cr</span></div>
-          <div className="text-[10px] text-amber-300/80 mt-1">At ₹{tariffPerKl.toFixed(2)}/KL utility tariff</div>
+          <div className="text-[10px] text-amber-300/80 mt-1">At ₹{tariffPerKl.toFixed(0)}/KL blended realised value (domestic slabs ₹10–40/KL + cess)</div>
         </div>
 
         <div className="glass-card p-4">
@@ -203,7 +203,7 @@ export default function WaterBalancePage() {
       {/* Interactive Audit Simulation Sliders */}
       <div className="grid grid-cols-12 gap-6">
         <div className="col-span-12 lg:col-span-7 glass-card p-5 space-y-4">
-          <div className="text-sm font-bold text-white mb-1">Adjust Municipal Baseline Inputs (MLD)</div>
+          <div className="text-sm font-bold text-white mb-1">Scenario inputs — Hyderabad city scale (MLD)</div>
           <p className="text-xs text-blue-400 mb-4">
             Test custom utility scenarios to dynamically recalculate NRW, financial risk, and physical loss benchmarks.
           </p>
@@ -216,9 +216,9 @@ export default function WaterBalancePage() {
               </div>
               <input
                 type="range"
-                min="50"
-                max="200"
-                step="5"
+                min="1800"
+                max="3400"
+                step="10"
                 value={siv}
                 onChange={(e) => setSiv(parseFloat(e.target.value))}
                 className="w-full accent-cyan-400"
@@ -232,8 +232,8 @@ export default function WaterBalancePage() {
               </div>
               <input
                 type="range"
-                min="30"
-                max="120"
+                min="900"
+                max="2400"
                 step="1"
                 value={billedMetered}
                 onChange={(e) => setBilledMetered(parseFloat(e.target.value))}
@@ -248,9 +248,9 @@ export default function WaterBalancePage() {
               </div>
               <input
                 type="range"
-                min="1"
-                max="20"
-                step="0.5"
+                min="20"
+                max="400"
+                step="2"
                 value={meterErrors}
                 onChange={(e) => setMeterErrors(parseFloat(e.target.value))}
                 className="w-full accent-amber-400"
@@ -265,7 +265,7 @@ export default function WaterBalancePage() {
               <input
                 type="range"
                 min="4.0"
-                max="25.0"
+                max="45.0"
                 step="0.5"
                 value={tariffPerKl}
                 onChange={(e) => setTariffPerKl(parseFloat(e.target.value))}

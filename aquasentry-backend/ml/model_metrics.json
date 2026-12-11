@@ -1,0 +1,142 @@
+{
+  "dataset": {
+    "kind": "Physics-based digital-twin simulation calibrated to HMWSSB city aggregates",
+    "why_not_field_data": "HMWSSB does not publish DMA telemetry; no public labelled Hyderabad leak dataset exists.",
+    "rows": 23040,
+    "dmas": 8,
+    "days": 120,
+    "resolution": "hourly",
+    "leak_hours": 2015,
+    "meter_fault_hours": 2127,
+    "leak_prevalence_pct": 8.75,
+    "split": "Time-based: train days 0-83, validation 84-101, test 102-119 (no shuffling, no leakage)",
+    "train_rows": 16128,
+    "validation_rows": 3456,
+    "test_rows": 3456,
+    "features": [
+      "hour",
+      "dow",
+      "inflow_lps",
+      "pressure_bar",
+      "pressure_drop_1h",
+      "flow_residual_pct",
+      "night_flow_ratio",
+      "billed_ratio",
+      "pipe_age_years"
+    ],
+    "physics": [
+      "Diurnal demand + minimum night flow",
+      "FAVAD Q=C*P^1.15",
+      "Pressure head-loss from leak flow",
+      "Meter faults as hard negatives"
+    ]
+  },
+  "models": {
+    "isolation_forest": {
+      "role": "Unsupervised anomaly detection \u2014 runs with zero labelled leaks",
+      "validation": {
+        "precision": 0.494,
+        "recall": 0.446,
+        "f1": 0.469,
+        "confusion_matrix": [
+          [
+            2956,
+            157
+          ],
+          [
+            190,
+            153
+          ]
+        ]
+      },
+      "test": {
+        "precision": 0.558,
+        "recall": 0.556,
+        "f1": 0.557,
+        "confusion_matrix": [
+          [
+            2700,
+            231
+          ],
+          [
+            233,
+            292
+          ]
+        ],
+        "roc_auc": 0.861
+      }
+    },
+    "random_forest": {
+      "role": "Supervised leak classifier \u2014 after field crews confirm labels",
+      "threshold_from_validation": 0.45,
+      "validation": {
+        "precision": 0.97,
+        "recall": 0.863,
+        "f1": 0.914,
+        "confusion_matrix": [
+          [
+            3104,
+            9
+          ],
+          [
+            47,
+            296
+          ]
+        ],
+        "roc_auc": 0.986
+      },
+      "test": {
+        "precision": 0.974,
+        "recall": 0.865,
+        "f1": 0.916,
+        "confusion_matrix": [
+          [
+            2919,
+            12
+          ],
+          [
+            71,
+            454
+          ]
+        ],
+        "roc_auc": 0.993
+      },
+      "feature_importance": {
+        "night_flow_ratio": 0.332,
+        "flow_residual_pct": 0.264,
+        "pressure_bar": 0.144,
+        "inflow_lps": 0.116,
+        "billed_ratio": 0.047,
+        "pipe_age_years": 0.036,
+        "hour": 0.034,
+        "pressure_drop_1h": 0.015,
+        "dow": 0.013
+      }
+    },
+    "logistic_regression_baseline": {
+      "role": "Baseline every model must beat",
+      "test": {
+        "precision": 0.696,
+        "recall": 0.952,
+        "f1": 0.805,
+        "confusion_matrix": [
+          [
+            2713,
+            218
+          ],
+          [
+            25,
+            500
+          ]
+        ],
+        "roc_auc": 0.981
+      }
+    }
+  },
+  "honest_limits": [
+    "Metrics are measured on simulated telemetry, not HMWSSB field data \u2014 expect degradation on real sensors.",
+    "Intermittent supply in Hyderabad makes night-flow signals noisier than in 24x7 networks.",
+    "Localisation to a pipe segment needs pressure sensors per DMA inlet; DMA-level detection is what is validated here.",
+    "Next validation: BattLeDIM L-Town public benchmark, then a shadow-mode pilot on one HMWSSB DMA."
+  ]
+}

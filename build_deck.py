@@ -62,7 +62,7 @@ def create_presentation():
     tf = tb.text_frame
     
     p0 = tf.paragraphs[0]
-    p0.text = "MANTHAN 2.0 • CHALLENGE 06: THE WATER LOSS NO ONE CAN SEE"
+    p0.text = "Hyderabad AI Open Innovation Hackathon • CHALLENGE 06: THE WATER LOSS NO ONE CAN SEE"
     p0.font.size = Pt(12)
     p0.font.bold = True
     p0.font.color.rgb = COLOR_CYAN
@@ -102,7 +102,7 @@ def create_presentation():
 
     # 3 Stat Cards
     stats = [
-        ("22.4 MLD Lost Daily", "22.4% of total treated input vanishes underground before reaching customer taps in Bangalore.", COLOR_RED),
+        ("22.4 MLD Lost Daily", "22.4% of total treated input vanishes underground before reaching customer taps in Hyderabad.", COLOR_RED),
         ("₹69.4 Lakh / Day", "Direct commercial revenue loss (₹253 Crore/year) at ₹8.50/KL standard municipal tariff.", COLOR_ORANGE),
         ("Social Equity Blindspot", "Complaint-led repairs favor affluent areas; vulnerable low-income wards face chronic supply cuts.", COLOR_CYAN)
     ]
@@ -461,7 +461,7 @@ def create_presentation():
         ("1. Active Learning Flywheel", "Every ground excavation verified by field crews retrains the Isolation Forest & loss classifier, boosting municipal accuracy from 82% to >90%.", "🧠", COLOR_CYAN),
         ("2. SaaS + Gain-Sharing Model", "Tiered municipal subscription (₹15-25 Lakh/yr) + 10-15% performance bonus on verified recovered water revenue, aligning incentives with zero budget risk.", "💼", COLOR_GREEN),
         ("3. Prescriptive Digital Twin", "Converts raw telemetry into exact work orders (e.g. 'Replace 25m Asbestos pipe at Dairy Circle') with automatic payback period calculation.", "⚙️", COLOR_ORANGE),
-        ("4. ESG & Green Bond Credits", "Conserving 12.7 ML of water avoids ~95 Metric Tons of CO2 emissions from Cauvery pumping, qualifying utilities for sovereign green municipal bonds.", "🌱", COLOR_GREEN)
+        ("4. ESG & Green Bond Credits", "Conserving 12.7 ML of water avoids ~95 Metric Tons of CO2 emissions from Krishna pumping, qualifying utilities for sovereign green municipal bonds.", "🌱", COLOR_GREEN)
     ]
 
     for i, (btitle, bdesc, bicon, bcolor) in enumerate(bm_pillars):

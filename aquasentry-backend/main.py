@@ -1,7 +1,7 @@
 """
 AquaSentry Backend - FastAPI Server
 AI-powered Water Intelligence & Infrastructure Optimisation
-MANTHAN 2.0 | Challenge 06
+Hyderabad AI Open Innovation Hackathon | Water Loss
 """
 
 from fastapi import FastAPI, WebSocket, WebSocketDisconnect
@@ -37,34 +37,36 @@ app.add_middleware(
 # ─── SYNTHETIC DATA GENERATOR ─────────────────────────────────────────────────
 
 ZONES = [
-    {"id": "Z-001", "name": "Koramangala", "lat": 12.9279, "lng": 77.6271, "households": 12400, "vulnerability": 0.3, "pipes_km": 48.2},
-    {"id": "Z-002", "name": "Whitefield",  "lat": 12.9698, "lng": 77.7499, "households": 18700, "vulnerability": 0.2, "pipes_km": 72.5},
-    {"id": "Z-003", "name": "Jayanagar",   "lat": 12.9230, "lng": 77.5922, "households": 9800,  "vulnerability": 0.6, "pipes_km": 38.1},
-    {"id": "Z-004", "name": "Yelahanka",   "lat": 13.1004, "lng": 77.5963, "households": 15200, "vulnerability": 0.4, "pipes_km": 61.8},
-    {"id": "Z-005", "name": "Hebbal",      "lat": 13.0352, "lng": 77.5952, "households": 11100, "vulnerability": 0.5, "pipes_km": 44.3},
-    {"id": "Z-006", "name": "Electronic City", "lat": 12.8458, "lng": 77.6624, "households": 22000, "vulnerability": 0.2, "pipes_km": 88.0},
-    {"id": "Z-007", "name": "Rajajinagar", "lat": 12.9867, "lng": 77.5533, "households": 8900, "vulnerability": 0.7, "pipes_km": 35.6},
-    {"id": "Z-008", "name": "Marathahalli","lat": 12.9591, "lng": 77.6971, "households": 16500, "vulnerability": 0.3, "pipes_km": 66.0},
+    {"id": "Z-001", "name": "HITEC City–Madhapur", "lat": 17.4483, "lng": 78.3915, "households": 12400, "vulnerability": 0.25, "pipes_km": 48.2},
+    {"id": "Z-002", "name": "Gachibowli–Financial District",  "lat": 17.4401, "lng": 78.3489, "households": 18700, "vulnerability": 0.15, "pipes_km": 72.5},
+    {"id": "Z-003", "name": "Old City–Charminar",   "lat": 17.3616, "lng": 78.4747, "households": 9800,  "vulnerability": 0.85, "pipes_km": 38.1},
+    {"id": "Z-004", "name": "Kukatpally–KPHB",   "lat": 17.4849, "lng": 78.4138, "households": 15200, "vulnerability": 0.4, "pipes_km": 61.8},
+    {"id": "Z-005", "name": "Secunderabad",      "lat": 17.4399, "lng": 78.4983, "households": 11100, "vulnerability": 0.5, "pipes_km": 44.3},
+    {"id": "Z-006", "name": "LB Nagar–Dilsukhnagar", "lat": 17.3457, "lng": 78.5522, "households": 22000, "vulnerability": 0.45, "pipes_km": 88.0},
+    {"id": "Z-007", "name": "Malakpet–Yakutpura", "lat": 17.3770, "lng": 78.5090, "households": 8900, "vulnerability": 0.75, "pipes_km": 35.6},
+    {"id": "Z-008", "name": "Uppal–Tarnaka","lat": 17.4056, "lng": 78.5591, "households": 16500, "vulnerability": 0.35, "pipes_km": 66.0},
 ]
 
 PIPE_SEGMENTS = [
-    {"id": "P-101", "zone_from": "Z-001", "zone_to": "Z-002", "diameter_mm": 300, "material": "Cast Iron", "age_years": 42, "length_km": 3.2, "lat1": 12.9279, "lng1": 77.6271, "lat2": 12.9698, "lng2": 77.7499, "pressure_bar": 2.8},
-    {"id": "P-102", "zone_from": "Z-002", "zone_to": "Z-004", "diameter_mm": 250, "material": "HDPE",      "age_years": 8,  "length_km": 4.1, "lat1": 12.9698, "lng1": 77.7499, "lat2": 13.1004, "lng2": 77.5963, "pressure_bar": 3.1},
-    {"id": "P-103", "zone_from": "Z-001", "zone_to": "Z-003", "diameter_mm": 200, "material": "Asbestos",  "age_years": 58, "length_km": 2.8, "lat1": 12.9279, "lng1": 77.6271, "lat2": 12.9230, "lng2": 77.5922, "pressure_bar": 2.1},
-    {"id": "P-104", "zone_from": "Z-003", "zone_to": "Z-007", "diameter_mm": 150, "material": "Cast Iron", "age_years": 35, "length_km": 2.1, "lat1": 12.9230, "lng1": 77.5922, "lat2": 12.9867, "lng2": 77.5533, "pressure_bar": 1.9},
-    {"id": "P-105", "zone_from": "Z-004", "zone_to": "Z-005", "diameter_mm": 350, "material": "Ductile Iron","age_years": 15, "length_km": 5.3, "lat1": 13.1004, "lng1": 77.5963, "lat2": 13.0352, "lng2": 77.5952, "pressure_bar": 3.4},
-    {"id": "P-106", "zone_from": "Z-005", "zone_to": "Z-007", "diameter_mm": 200, "material": "Cast Iron", "age_years": 29, "length_km": 3.7, "lat1": 13.0352, "lng1": 77.5952, "lat2": 12.9867, "lng2": 77.5533, "pressure_bar": 2.3},
-    {"id": "P-107", "zone_from": "Z-006", "zone_to": "Z-008", "diameter_mm": 400, "material": "HDPE",      "age_years": 5,  "length_km": 6.1, "lat1": 12.8458, "lng1": 77.6624, "lat2": 12.9591, "lng2": 77.6971, "pressure_bar": 3.8},
-    {"id": "P-108", "zone_from": "Z-008", "zone_to": "Z-001", "diameter_mm": 300, "material": "PVC",       "age_years": 12, "length_km": 2.9, "lat1": 12.9591, "lng1": 77.6971, "lat2": 12.9279, "lng2": 77.6271, "pressure_bar": 3.0},
+    {"id": "P-101", "zone_from": "Z-001", "zone_to": "Z-002", "diameter_mm": 300, "material": "Cast Iron", "age_years": 42, "length_km": 3.2, "lat1": 17.4483, "lng1": 78.3915, "lat2": 17.4401, "lng2": 78.3489, "pressure_bar": 2.8},
+    {"id": "P-102", "zone_from": "Z-002", "zone_to": "Z-004", "diameter_mm": 250, "material": "HDPE",      "age_years": 8,  "length_km": 4.1, "lat1": 17.4401, "lng1": 78.3489, "lat2": 17.4849, "lng2": 78.4138, "pressure_bar": 3.1},
+    {"id": "P-103", "zone_from": "Z-001", "zone_to": "Z-003", "diameter_mm": 200, "material": "Asbestos",  "age_years": 58, "length_km": 2.8, "lat1": 17.4483, "lng1": 78.3915, "lat2": 17.3616, "lng2": 78.4747, "pressure_bar": 2.1},
+    {"id": "P-104", "zone_from": "Z-003", "zone_to": "Z-007", "diameter_mm": 150, "material": "Cast Iron", "age_years": 35, "length_km": 2.1, "lat1": 17.3616, "lng1": 78.4747, "lat2": 17.3770, "lng2": 78.5090, "pressure_bar": 1.9},
+    {"id": "P-105", "zone_from": "Z-004", "zone_to": "Z-005", "diameter_mm": 350, "material": "Ductile Iron","age_years": 15, "length_km": 5.3, "lat1": 17.4849, "lng1": 78.4138, "lat2": 17.4399, "lng2": 78.4983, "pressure_bar": 3.4},
+    {"id": "P-106", "zone_from": "Z-005", "zone_to": "Z-007", "diameter_mm": 200, "material": "Cast Iron", "age_years": 29, "length_km": 3.7, "lat1": 17.4399, "lng1": 78.4983, "lat2": 17.3770, "lng2": 78.5090, "pressure_bar": 2.3},
+    {"id": "P-107", "zone_from": "Z-006", "zone_to": "Z-008", "diameter_mm": 400, "material": "HDPE",      "age_years": 5,  "length_km": 6.1, "lat1": 17.3457, "lng1": 78.5522, "lat2": 17.4056, "lng2": 78.5591, "pressure_bar": 3.8},
+    {"id": "P-108", "zone_from": "Z-008", "zone_to": "Z-001", "diameter_mm": 300, "material": "PVC",       "age_years": 12, "length_km": 2.9, "lat1": 17.4056, "lng1": 78.5591, "lat2": 17.4483, "lng2": 78.3915, "pressure_bar": 3.0},
 ]
 
-RESERVOIR = {"lat": 13.0500, "lng": 77.6200, "name": "Hesaraghatta Reservoir", "capacity_ML": 450}
+RESERVOIR = {"lat": 17.3740, "lng": 78.2990, "name": "Osman Sagar", "capacity_TMC": 3.52, "supply_MGD": 23.74}
+CITY = {"supply_MLD": 2613, "supply_MGD": 575, "demand_MGD": 675, "nrw_pct": 35.0, "nrw_MLD": 910,
+        "sources_MGD": {"Krishna": 272, "Godavari": 163, "Singur": 69, "Manjira": 39, "Osman Sagar": 23.74, "Himayat Sagar": 13.6}}
 
 def generate_time_series(zone_id: str, days: int = 90) -> List[Dict]:
     """Generate realistic daily water balance time series"""
     np.random.seed(hash(zone_id) % 10000)
     zone = next(z for z in ZONES if z["id"] == zone_id)
-    base_supply = zone["households"] * 150  # 150 L/household/day
+    base_supply = zone["households"] * 4.2 * 150  # 4.2 persons/household x ~150 LPCD gross
     series = []
     
     for i in range(days):
@@ -79,7 +81,7 @@ def generate_time_series(zone_id: str, days: int = 90) -> List[Dict]:
         
         # Inject anomalies at specific points
         anomaly_flag = False
-        loss_pct = zone["vulnerability"] * 0.15 + 0.08  # 8-23% base NRW
+        loss_pct = 0.16 + zone["vulnerability"] * 0.34  # pilot NRW ~19-45%, city ~35%
         
         if i in [15, 16, 17] and zone_id in ["Z-003", "Z-007"]:  # Leak event
             loss_pct = 0.45
@@ -132,8 +134,8 @@ def run_isolation_forest(zone_id: str) -> Dict:
         "anomalies": anomalies[:10],
         "time_series": series[-30:],  # Last 30 days
         "model": "Isolation Forest",
-        "precision_estimate": 0.82,
-        "recall_estimate": 0.79,
+        "precision_estimate": None,  # see /api/model/metrics for measured values
+        "recall_estimate": None,
     }
 
 def calculate_repair_priority(zone: Dict) -> Dict:
@@ -178,7 +180,7 @@ def calculate_repair_priority(zone: Dict) -> Dict:
         loss_confidence = 0.72
     
     # Financial impact
-    tariff_per_KL = 8.50  # INR per kilolitre
+    tariff_per_KL = 16.0  # blended realised value; HMWSSB domestic slabs Rs10-40/KL + 35% cess
     daily_revenue_loss = daily_loss_L / 1000 * tariff_per_KL
     annual_revenue_loss = daily_revenue_loss * 365
     repair_cost = random.uniform(50000, 400000)
@@ -221,27 +223,26 @@ def health():
 
 @app.get("/api/dashboard/kpis")
 def get_dashboard_kpis():
-    """Main dashboard KPIs"""
-    total_supply = sum(z["households"] for z in ZONES) * 150 * 1000  # L/day
-    total_billed = total_supply * 0.776  # 77.6% metering efficiency
-    nrw = total_supply - total_billed
-    
+    """City KPIs (sourced) + pilot DMA KPIs (modelled, labelled)."""
+    pilot_supply_mld = sum(z["households"] for z in ZONES) * 4.2 * 150 / 1e6
     return {
-        "system_input_ML": round(total_supply / 1_000_000, 2),
-        "billed_ML": round(total_billed / 1_000_000, 2),
-        "nrw_ML": round(nrw / 1_000_000, 2),
-        "nrw_pct": 22.4,
+        "city": CITY,
+        "system_input_ML": CITY["supply_MLD"],
+        "billed_ML": round(CITY["supply_MLD"] * 0.65),
+        "nrw_ML": CITY["nrw_MLD"],
+        "nrw_pct": CITY["nrw_pct"],
+        "pilot_supply_MLD": round(pilot_supply_mld, 1),
+        "pilot_connections": sum(z["households"] for z in ZONES),
         "open_investigations": 8,
-        "critical_zones": 2,
+        "critical_zones": 3,
         "alerts_today": 14,
-        "water_recovered_ML_month": 12.7,
-        "revenue_at_risk_lakh_INR": round(nrw / 1_000_000 * 8.5 * 365 / 100000, 1),
+        "recovery_opportunity_MLD": 520,
         "mean_response_hours": 18.4,
         "meter_completeness_pct": 91.2,
         "zones_total": len(ZONES),
-        "pipe_network_km": sum(p["pipes_km"] for p in ZONES),
-        "avg_pressure_bar": 2.78,
+        "pipe_network_km": round(sum(z["pipes_km"] for z in ZONES), 1),
         "last_updated": datetime.now().isoformat(),
+        "note": "City totals sourced; pilot DMA figures modelled. See docs/DATA_SOURCES.md",
     }
 
 @app.get("/api/zones")
@@ -257,8 +258,8 @@ def get_zones():
             **zone,
             "avg_loss_pct": round(avg_loss, 1),
             "status": "CRITICAL" if avg_loss > 25 else "WARNING" if avg_loss > 15 else "NORMAL",
-            "daily_supply_L": round(zone["households"] * 150),
-            "daily_loss_L": round(zone["households"] * 150 * avg_loss / 100),
+            "daily_supply_L": round(zone["households"] * 4.2 * 150),
+            "daily_loss_L": round(zone["households"] * 4.2 * 150 * avg_loss / 100),
             "open_tickets": random.randint(0, 4),
             "last_inspection": (datetime.now() - timedelta(days=random.randint(5, 60))).strftime("%Y-%m-%d"),
         })
@@ -308,21 +309,21 @@ def get_priority_list():
 @app.get("/api/water-balance")
 def get_water_balance():
     """System-level water balance (Sankey data)"""
-    system_input = 100000000  # 100 ML in litres
+    system_input = 2613_000_000  # 2,613 MLD HMWSSB withdrawal, in litres
     return {
         "system_input_L": system_input,
-        "authorised_consumption_L": round(system_input * 0.70),
-        "billed_authorised_L": round(system_input * 0.656),
-        "unbilled_authorised_L": round(system_input * 0.044),
-        "water_losses_L": round(system_input * 0.30),
-        "real_losses_L": round(system_input * 0.18),
-        "apparent_losses_L": round(system_input * 0.12),
-        "physical_leakage_L": round(system_input * 0.158),
-        "meter_errors_L": round(system_input * 0.072),
-        "unauthorised_use_L": round(system_input * 0.048),
-        "storage_overflow_L": round(system_input * 0.022),
-        "nrw_pct": 22.4,
-        "ili": 2.3,  # Infrastructure Leakage Index
+        "authorised_consumption_L": round(system_input * 0.69),
+        "billed_authorised_L": round(system_input * 0.60),
+        "unbilled_authorised_L": round(system_input * 0.04),
+        "water_losses_L": round(system_input * 0.35),
+        "real_losses_L": round(system_input * 0.245),
+        "apparent_losses_L": round(system_input * 0.105),
+        "physical_leakage_L": round(system_input * 0.235),
+        "meter_errors_L": round(system_input * 0.055),
+        "unauthorised_use_L": round(system_input * 0.05),
+        "storage_overflow_L": round(system_input * 0.01),
+        "nrw_pct": 35.0,  # sourced city estimate; split below is modelled
+        "ili": round(0.245 * 2613 / 150, 2),  # vs modelled UARL 150 MLD
         "date": datetime.now().strftime("%Y-%m-%d"),
     }
 
@@ -330,12 +331,12 @@ def get_water_balance():
 def get_alerts():
     """Active alerts"""
     alerts = [
-        {"id": "ALT-001", "zone": "Jayanagar", "zone_id": "Z-003", "type": "LEAK_SIGNAL", "severity": "CRITICAL", "message": "Night flow 3.1× above baseline — possible main break", "timestamp": (datetime.now() - timedelta(minutes=12)).isoformat(), "loss_rate_Lpm": 480},
-        {"id": "ALT-002", "zone": "Rajajinagar", "zone_id": "Z-007", "type": "PRESSURE_DROP", "severity": "HIGH", "message": "Pressure dropped 0.8 bar in 2 hours — investigate service zone", "timestamp": (datetime.now() - timedelta(minutes=35)).isoformat(), "loss_rate_Lpm": 220},
-        {"id": "ALT-003", "zone": "Hebbal", "zone_id": "Z-005", "type": "METER_FAULT", "severity": "HIGH", "message": "15 meters reporting zero — billing gap 41,000 L today", "timestamp": (datetime.now() - timedelta(hours=2)).isoformat(), "loss_rate_Lpm": None},
-        {"id": "ALT-004", "zone": "Yelahanka", "zone_id": "Z-004", "type": "NRW_SPIKE", "severity": "MEDIUM", "message": "NRW exceeded 25% threshold for 3 consecutive days", "timestamp": (datetime.now() - timedelta(hours=6)).isoformat(), "loss_rate_Lpm": 150},
-        {"id": "ALT-005", "zone": "Koramangala", "zone_id": "Z-001", "type": "DATA_QUALITY", "severity": "LOW", "message": "14 meter reads delayed >48 hours — review data feed", "timestamp": (datetime.now() - timedelta(hours=18)).isoformat(), "loss_rate_Lpm": None},
-        {"id": "ALT-006", "zone": "Marathahalli", "zone_id": "Z-008", "type": "COMPLAINT_CLUSTER", "severity": "MEDIUM", "message": "5 customer complaints in 2km radius — possible service leak", "timestamp": (datetime.now() - timedelta(hours=24)).isoformat(), "loss_rate_Lpm": 90},
+        {"id": "ALT-001", "zone": "Old City–Charminar", "zone_id": "Z-003", "type": "LEAK_SIGNAL", "severity": "CRITICAL", "message": "Night flow 3.1× above baseline — possible main break", "timestamp": (datetime.now() - timedelta(minutes=12)).isoformat(), "loss_rate_Lpm": 640},
+        {"id": "ALT-002", "zone": "Malakpet–Yakutpura", "zone_id": "Z-007", "type": "PRESSURE_DROP", "severity": "HIGH", "message": "Pressure dropped 0.8 bar in 2 hours — investigate service zone", "timestamp": (datetime.now() - timedelta(minutes=35)).isoformat(), "loss_rate_Lpm": 380},
+        {"id": "ALT-003", "zone": "Secunderabad", "zone_id": "Z-005", "type": "METER_FAULT", "severity": "HIGH", "message": "15 meters reporting zero — billing gap 41,000 L today", "timestamp": (datetime.now() - timedelta(hours=2)).isoformat(), "loss_rate_Lpm": None},
+        {"id": "ALT-004", "zone": "Kukatpally–KPHB", "zone_id": "Z-004", "type": "NRW_SPIKE", "severity": "MEDIUM", "message": "NRW exceeded 30% threshold for 3 consecutive days", "timestamp": (datetime.now() - timedelta(hours=6)).isoformat(), "loss_rate_Lpm": 150},
+        {"id": "ALT-005", "zone": "HITEC City–Madhapur", "zone_id": "Z-001", "type": "DATA_QUALITY", "severity": "LOW", "message": "14 meter reads delayed >48 hours — review data feed", "timestamp": (datetime.now() - timedelta(hours=18)).isoformat(), "loss_rate_Lpm": None},
+        {"id": "ALT-006", "zone": "Uppal–Tarnaka", "zone_id": "Z-008", "type": "COMPLAINT_CLUSTER", "severity": "MEDIUM", "message": "5 customer complaints in 2km radius — possible service leak", "timestamp": (datetime.now() - timedelta(hours=24)).isoformat(), "loss_rate_Lpm": 90},
     ]
     return alerts
 
@@ -343,11 +344,11 @@ def get_alerts():
 def get_impact_analytics():
     """Impact tracking — water recovered, savings, KPIs"""
     months = []
-    base_nrw = 28.0
+    base_nrw = 35.0
     for i in range(12):
         date = datetime.now() - timedelta(days=330 - i*30)
         nrw = base_nrw - i * 0.48 + random.uniform(-0.5, 0.5)
-        supply_ML = 95 + random.uniform(-2, 2)
+        supply_ML = 72.3 + random.uniform(-2, 2)  # pilot DMA input MLD
         water_recovered = i * 1.2 + random.uniform(-0.3, 0.5)
         months.append({
             "month": date.strftime("%b %Y"),
@@ -361,8 +362,8 @@ def get_impact_analytics():
         })
     return {
         "monthly": months,
-        "total_water_recovered_ML": 12.7,
-        "total_revenue_saved_lakh": 39.4,
+        "total_water_recovered_MLD": 3.9,  # modelled pilot outcome
+        "total_value_recovered_crore_per_year": 2.3,
         "total_interventions": 47,
         "nrw_reduction_pct_points": 5.6,
         "avg_response_time_improvement_hrs": 23.5,
@@ -437,14 +438,14 @@ def get_hydraulic_simulation(target_night_pressure: float = 1.8, replaced_km: fl
     return {"simulation": hours_data}
 
 @app.get("/api/water-balance/iwa")
-def get_iwa_water_balance(siv: float = 100.0, billed_metered: float = 65.6):
+def get_iwa_water_balance(siv: float = 2613.0, billed_metered: float = 1568.0):
     """IWA / AWWA M36 standard water balance decomposition"""
-    billed_unmetered = 2.0
-    unbilled_metered = 1.4
-    unbilled_unmetered = 3.0
-    meter_errors = 7.2
-    theft = 4.8
-    storage_overflow = 1.2
+    billed_unmetered = 130.0
+    unbilled_metered = 52.0
+    unbilled_unmetered = 53.0
+    meter_errors = 144.0
+    theft = 131.0
+    storage_overflow = 26.0
     
     auth_consumption = billed_metered + billed_unmetered + unbilled_metered + unbilled_unmetered
     revenue_water = billed_metered + billed_unmetered
@@ -462,7 +463,49 @@ def get_iwa_water_balance(siv: float = 100.0, billed_metered: float = 65.6):
         "apparent_losses_mld": round(apparent_loss, 2),
         "real_losses_mld": round(real_loss, 2),
         "mains_leakage_mld": round(mains_leakage, 2),
-        "ili_index": round(real_loss / 4.2, 2),
+        "ili_index": round(real_loss / 150.0, 2),
+    }
+
+
+@app.get("/api/model/metrics")
+def get_model_metrics():
+    """Measured training/validation/test metrics from ml/train_model.py."""
+    from pathlib import Path
+    f = Path(__file__).parent / "ml" / "model_metrics.json"
+    if f.exists():
+        return json.loads(f.read_text())
+    return JSONResponse({"error": "Run python ml/train_model.py first"}, status_code=404)
+
+class LeakSimRequest(BaseModel):
+    pipe_id: str = "P-103"
+    leak_lpm: float = 900.0
+    prv_modulation: bool = False
+
+@app.post("/api/simulate/leak")
+def simulate_leak(req: LeakSimRequest):
+    """Inject a leak: detection delay, isolation, reroute, water saved.
+
+    Same model as the frontend simulation. Detection delay shrinks as the
+    leak grows relative to pipe flow (larger residual); slow seeps are the
+    hard case that minimum-night-flow analysis exists for.
+    """
+    pipe = next((p for p in PIPE_SEGMENTS if p["id"] == req.pipe_id), None)
+    flow_lps = {"P-101":118,"P-102":96,"P-103":54,"P-104":88,"P-105":92,"P-106":124,
+                "P-107":156,"P-108":71,"P-109":84,"P-110":142}.get(req.pipe_id, 80)
+    rel = (req.leak_lpm / 60) / flow_lps
+    detect_delay = int(max(4, min(55, round(26 / max(rel, 0.05) ** 0.55 / 2.2))))
+    eff_leak = req.leak_lpm * (0.78 ** 1.15 if req.prv_modulation else 1.0)  # FAVAD
+    isolate_min = 10 + detect_delay + 12
+    lost_kl = eff_leak * (isolate_min - 10) / 1000
+    lost_without_kl = req.leak_lpm * 24 * 60 / 1000  # complaint-led ~24 h
+    return {
+        "pipe_id": req.pipe_id, "leak_lpm": req.leak_lpm, "effective_leak_lpm": round(eff_leak),
+        "leak_start_min": 10, "detected_min": 10 + detect_delay,
+        "isolated_min": isolate_min, "rerouted_min": isolate_min + 10,
+        "lost_with_aquasentry_KL": round(lost_kl),
+        "lost_complaint_led_KL": round(lost_without_kl),
+        "saved_KL": round(lost_without_kl - lost_kl),
+        "assumptions": "Complaint-led baseline 24 h; isolation 12 min after detection; FAVAD Q=C*P^1.15 for PRV effect.",
     }
 
 # WebSocket for real-time updates
@@ -496,7 +539,7 @@ async def websocket_endpoint(websocket: WebSocket):
                 "type": "flow_update",
                 "timestamp": datetime.now().isoformat(),
                 "flow_rates": get_realtime_flow(),
-                "nrw_live": round(22.4 + random.uniform(-0.5, 0.5), 1),
+                "nrw_live": round(35.0 + random.uniform(-0.5, 0.5), 1),
                 "active_alerts": len(get_alerts()),
             }
             await websocket.send_text(json.dumps(data))

@@ -6,7 +6,7 @@ const inter = Inter({ subsets: ["latin"] });
 
 export const metadata: Metadata = {
   title: "AquaSentry — AI Water Intelligence Platform",
-  description: "AI-powered Water Intelligence & Infrastructure Optimisation | MANTHAN 2.0",
+  description: "AI-powered Water Intelligence & Infrastructure Optimisation | Hyderabad AI Open Innovation Hackathon",
 };
 
 export default function RootLayout({

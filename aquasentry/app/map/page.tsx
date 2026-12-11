@@ -3,6 +3,7 @@ import { useState } from 'react';
 import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import { REALISTIC_PIPES, PipeSegment, Zone } from '@/components/PipelineMap';
+import { DMAS, PILOT } from '@/lib/hyderabad';
 
 const PipelineMap = dynamic(() => import('@/components/PipelineMap'), {
   ssr: false,
@@ -11,24 +12,18 @@ const PipelineMap = dynamic(() => import('@/components/PipelineMap'), {
       <div className="text-center">
         <div className="text-4xl mb-3 animate-spin">⚙️</div>
         <div className="text-cyan-400 font-bold text-sm tracking-widest uppercase">
-          Initializing Bangalore SCADA GIS Network...
+          Loading Hyderabad network…
         </div>
-        <div className="text-xs text-blue-400/60 mt-1">Loading 450 km pipeline topology</div>
+        <div className="text-xs text-blue-400/60 mt-1">Real streets, Musi river, source trunks and 8 pilot DMAs</div>
       </div>
     </div>
   ),
 });
 
-const ZONES_DATA: Zone[] = [
-  { id: 'Z-001', name: 'Koramangala', lat: 12.9279, lng: 77.6271, households: 12400, nrw: 14.2, status: 'WARNING', supply: 1860000, pipes_km: 48.2 },
-  { id: 'Z-002', name: 'Whitefield', lat: 12.9698, lng: 77.7499, households: 18700, nrw: 10.1, status: 'NORMAL', supply: 2805000, pipes_km: 72.5 },
-  { id: 'Z-003', name: 'Jayanagar', lat: 12.9230, lng: 77.5922, households: 9800, nrw: 31.8, status: 'CRITICAL', supply: 1470000, pipes_km: 38.1 },
-  { id: 'Z-004', name: 'Yelahanka', lat: 13.1004, lng: 77.5963, households: 15200, nrw: 22.4, status: 'WARNING', supply: 2280000, pipes_km: 61.8 },
-  { id: 'Z-005', name: 'Hebbal', lat: 13.0352, lng: 77.5952, households: 11100, nrw: 28.6, status: 'CRITICAL', supply: 1665000, pipes_km: 44.3 },
-  { id: 'Z-006', name: 'Electronic City', lat: 12.8458, lng: 77.6624, households: 22000, nrw: 9.4, status: 'NORMAL', supply: 3300000, pipes_km: 88.0 },
-  { id: 'Z-007', name: 'Rajajinagar', lat: 12.9867, lng: 77.5533, households: 8900, nrw: 38.2, status: 'CRITICAL', supply: 1335000, pipes_km: 35.6 },
-  { id: 'Z-008', name: 'Marathahalli', lat: 12.9591, lng: 77.6971, households: 16500, nrw: 13.7, status: 'WARNING', supply: 2475000, pipes_km: 66.0 },
-];
+const ZONES_DATA: Zone[] = DMAS.map((z) => ({
+  id: z.id, name: z.name, lat: z.lat, lng: z.lng, households: z.households,
+  nrw: z.nrw, status: z.status, supply: Math.round(z.supplyMLD * 1e6), pipes_km: z.pipes_km,
+}));
 
 export default function MapPage() {
   const [selectedZone, setSelectedZone] = useState<Zone | null>(null);
@@ -44,13 +39,13 @@ export default function MapPage() {
       <div className="flex flex-wrap items-center justify-between px-6 py-3.5 border-b border-cyan-500/15 bg-[#031629]/95 backdrop-blur-md z-30 gap-4">
         <div>
           <div className="flex items-center gap-3">
-            <h1 className="text-lg font-black text-white tracking-tight">Bangalore GIS Pipeline Command Map</h1>
+            <h1 className="text-lg font-black text-white tracking-tight">Hyderabad Pipeline Network — HMWSSB Pilot DMAs</h1>
             <span className="px-2 py-0.5 rounded-full text-[10px] font-black uppercase tracking-wider bg-cyan-500/15 text-cyan-400 border border-cyan-500/30">
-              450.8 KM TRANSMISSION GRID
+              {PILOT.pipesKm} KM PILOT MAINS
             </span>
           </div>
           <p className="text-[11px] text-blue-300/70 mt-0.5">
-            Real-time hydrodynamic network topology • Pressure gradients • Active acoustic leak beacons
+            Mains follow real arterial corridors (Charminar–Malakpet, NH-65, Tarnaka–Uppal…) · switch to Satellite for real imagery · corridor-accurate, not survey-accurate
           </p>
         </div>
 
@@ -139,21 +134,21 @@ export default function MapPage() {
           {/* Floating SCADA Map Legend (Bottom-Left) */}
           <div className="absolute bottom-5 left-5 glass-card p-3.5 z-[1000] text-xs pointer-events-auto border border-cyan-500/25 bg-[#031629]/90 shadow-2xl backdrop-blur-md">
             <div className="text-[10px] font-bold text-cyan-400 uppercase tracking-wider mb-2 flex items-center justify-between">
-              <span>SCADA Network Legend</span>
+              <span>Network legend</span>
               <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
             </div>
             <div className="space-y-1.5 text-[11px]">
               <div className="flex items-center gap-2">
                 <span className="w-4 h-1.5 rounded-full bg-rose-500 shadow-sm shadow-rose-500/50"></span>
-                <span className="text-blue-200">Critical Trunk (&gt;25% Loss Risk)</span>
+                <span className="text-blue-200">Critical main (old / high loss)</span>
               </div>
               <div className="flex items-center gap-2">
                 <span className="w-4 h-1.5 rounded-full bg-cyan-400 shadow-sm shadow-cyan-400/50"></span>
-                <span className="text-blue-200">Main Distribution Line (Normal)</span>
+                <span className="text-blue-200">Distribution main (normal)</span>
               </div>
               <div className="flex items-center gap-2">
                 <div className="w-2.5 h-2.5 rounded-full bg-rose-500 animate-ping"></div>
-                <span className="text-rose-400 font-semibold">Active Acoustic Leak Hotspot</span>
+                <span className="text-rose-400 font-semibold">Active leak signal</span>
               </div>
               <div className="flex items-center gap-2">
                 <span className="px-1 py-0.5 rounded bg-amber-500/20 text-amber-300 font-mono text-[9px] border border-amber-500/30">
