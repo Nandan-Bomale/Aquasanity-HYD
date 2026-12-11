@@ -59,6 +59,10 @@ public benchmark, then 90-day shadow mode on one HMWSSB DMA.
 
 ## Run it
 
+### One-Click Launch (Windows)
+Double-click **`start.bat`** (or run `start.bat` from Command Prompt) in the repository root. It automatically checks/installs any missing Python and Node.js dependencies, starts the FastAPI backend on `http://localhost:8000`, starts the Next.js frontend on `http://localhost:3000`, and opens the portal in your browser.
+
+### Manual Startup
 Frontend only (all pages work standalone):
 ```bash
 cd aquasentry
