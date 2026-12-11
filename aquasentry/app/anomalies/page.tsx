@@ -110,7 +110,7 @@ export default function AnomalyPage() {
       <div className="flex items-center justify-between mb-6">
         <div>
           <h1 className="text-2xl font-black text-white tracking-tight">AI Anomaly Detection</h1>
-          <p className="text-sm text-blue-400 mt-0.5">Pilot DMA telemetry (modelled) · measured model performance on held-out time — full methodology on the AI Model & Data page</p>
+          <p className="text-sm text-blue-400 mt-0.5">Pilot DMA telemetry (modelled) · measured model performance on held-out time — see the AI Suite for all seven models</p>
         </div>
         <div className="flex items-center gap-2 px-4 py-2 rounded-xl" style={{ background: 'rgba(0,212,255,0.08)', border: '1px solid rgba(0,212,255,0.2)' }}>
           <span className="text-xs text-blue-400">Model:</span>

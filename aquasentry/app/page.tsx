@@ -5,7 +5,8 @@ const NAV = [
   { href: '/dashboard', label: 'Operations', desc: 'City KPIs, pilot DMA health, live alerts' },
   { href: '/map', label: 'Pipeline map', desc: 'Real Hyderabad streets, source trunks, DMA areas' },
   { href: '/simulation', label: 'Leak simulation', desc: 'Inject a burst — watch detection, isolation, rerouting' },
-  { href: '/model', label: 'AI model & data', desc: 'Dataset, training, validation, honest limits' },
+  { href: '/ai', label: 'AI suite', desc: '7 AIs built from scratch — forecast, burst-risk, classifier, optimiser' },
+  { href: '/report', label: 'Daily AI audit', desc: 'Auto-generated report: analyse, review, share' },
   { href: '/water-balance', label: 'Water balance', desc: 'IWA audit of where 2,613 MLD actually goes' },
   { href: '/priority', label: 'Repair priority', desc: 'Equity-weighted ranking of what to fix first' },
 ];
@@ -26,8 +27,8 @@ export default function LandingPage() {
               <div className="text-[11px] uppercase tracking-widest text-slate-400">Hyderabad · HMWSSB pilot</div>
             </div>
           </div>
-          <Link href="/dashboard" className="rounded-lg bg-sky-500 px-4 py-2 text-sm font-semibold text-white hover:bg-sky-400">
-            Open operations console
+          <Link href="/login" className="rounded-lg bg-sky-500 px-4 py-2 text-sm font-semibold text-white hover:bg-sky-400">
+            ⚡ One-click login
           </Link>
         </div>
       </header>
@@ -53,8 +54,8 @@ export default function LandingPage() {
               <Link href="/map" className="rounded-lg border border-slate-700 px-5 py-3 text-sm font-semibold text-slate-100 hover:border-slate-500">
                 See the Hyderabad network
               </Link>
-              <Link href="/model" className="rounded-lg border border-slate-700 px-5 py-3 text-sm font-semibold text-slate-100 hover:border-slate-500">
-                How the AI works
+              <Link href="/ai" className="rounded-lg border border-slate-700 px-5 py-3 text-sm font-semibold text-slate-100 hover:border-slate-500">
+                Explore the AI suite
               </Link>
             </div>
             <p className="mt-6 max-w-xl text-xs leading-relaxed text-slate-500">

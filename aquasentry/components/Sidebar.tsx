@@ -15,6 +15,8 @@ const NAV_GROUPS = [
   {
     group: 'AI & WATER INTELLIGENCE',
     items: [
+      { href: '/ai', icon: '🤖', label: 'AI Suite', sub: '7 AIs · Built From Scratch · No APIs' },
+      { href: '/report', icon: '📝', label: 'Daily AI Audit Report', sub: 'Analyse · Review · Share' },
       { href: '/anomalies', icon: '🌲', label: 'AI Anomaly Detection', sub: 'Isolation Forest Models' },
       { href: '/water-balance', icon: '⚖️', label: 'IWA Water Balance', sub: 'Audit & NRW Matrix' },
       { href: '/priority', icon: '🎯', label: 'Repair Prioritisation', sub: 'Equity-Weighted Rank' },
@@ -24,8 +26,7 @@ const NAV_GROUPS = [
     group: 'ACTION & VALIDATION',
     items: [
       { href: '/field-dispatch', icon: '👷', label: 'Field Crew Dispatch', sub: 'Ground Verification' },
-      { href: '/simulation', icon: '🧪', label: 'Leak Simulation', sub: 'Inject · Detect · Isolate · Reroute' },
-      { href: '/model', icon: '🧠', label: 'AI Model & Data', sub: 'Dataset · Training · Validation' },
+      { href: '/simulation', icon: '🧪', label: 'Leak Simulation', sub: 'Burst · Detect · Reroute · Dispatch' },
       { href: '/impact', icon: '📊', label: 'Impact & ESG Analytics', sub: 'Verified Water Saved' },
       { href: '/data-quality', icon: '📡', label: 'Meter Data Quality', sub: 'Telemetry Health & Lag' },
     ],
@@ -111,6 +112,9 @@ export default function Sidebar() {
         ))}
       </nav>
 
+      <div className="px-4 pb-1">
+        <Link href="/login" className="text-[11px] font-semibold text-slate-500 hover:text-sky-300">⇥ Switch user / login</Link>
+      </div>
       {/* Footer Pill */}
       <div className="p-4 border-t border-cyan-500/10 text-xs">
         <div className="p-2.5 rounded-xl bg-blue-950/30 border border-blue-900/50">

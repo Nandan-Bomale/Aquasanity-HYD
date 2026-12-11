@@ -20,7 +20,7 @@ HMWSSB does not publish district-metered-area telemetry, so no honest product ca
 | Leak benchmark | BattLeDIM L-Town: 782 junctions, 905 pipes, 33 pressure sensors, 2 years SCADA | BattLeDIM 2020 competition dataset |
 
 URLs are listed in `aquasentry/lib/hyderabad.ts` (`DATA_SOURCES`) and shown on the home
-and AI-model pages.
+and AI pages.
 
 ## Modelled pilot (labelled in UI)
 
@@ -37,7 +37,7 @@ and AI-model pages.
   ~35% NRW are sourced. HMWSSB does not publish the split.
 - **Impact trajectory** is a modelled pilot outcome, not field-verified savings.
 - **ML dataset** is physics-based simulation calibrated to the aggregates above.
-  See `aquasentry-backend/ml/train_model.py` and the in-app AI Model & Data page.
+  See `aquasentry-backend/ml/train_model.py` and the in-app AI Suite page.
 
 ## Why this honesty is the pitch
 

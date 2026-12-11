@@ -29,7 +29,9 @@ response — detect, isolate, reroute — before a crew is dispatched.
 | Operations | `/dashboard` | City KPIs (2,613 MLD, 910 MLD NRW), 8 pilot DMAs, alerts |
 | Pipeline map | `/map` | Real Hyderabad streets/satellite, Musi + Hussain Sagar, source trunks, corridor-accurate mains, DMA areas |
 | **Leak simulation** | `/simulation` | Type "burst in Old City" — leak injects, pressure/flow react, AI detects, valves isolate, supply reroutes via the real alternate graph path |
-| **AI model & data** | `/model` | Dataset, why each model, training/validation/test metrics, honest limits |
+| **AI suite** | `/ai` | 7 AIs built from scratch, no APIs: demand forecast, burst-risk, loss-type classifier, pressure + repair optimisers, Ask AquaSentry |
+| **Daily AI audit** | `/report` | Report-generating AI: audits all DMAs, writes summary/findings/recommendations, share/copy/download |
+| **Login** | `/login` | One-click demo login (operator / supervisor / field lead) |
 | Anomaly detection | `/anomalies` | Night-flow + pressure-residual signals per DMA |
 | Water balance | `/water-balance` | IWA audit at city scale (2,613 MLD, 35% NRW) |
 | Repair priority | `/priority` | 100-point equity-weighted ranking |
@@ -52,7 +54,7 @@ on validation, applied unchanged to test.
 | Logistic regression | Baseline | 0.696 | 0.952 | 0.805 |
 
 These are measurements on simulated telemetry, **not** field performance. Reproduce:
-`cd aquasentry-backend && python ml/train_model.py`. Next validation: BattLeDIM L-Town
+`cd aquasentry-backend && python ml/train_model.py && python ml/train_ai_suite.py`. Technical-round Q&A: [docs/TECHNICAL_ROUND_PREP.md](docs/TECHNICAL_ROUND_PREP.md). Next validation: BattLeDIM L-Town
 public benchmark, then 90-day shadow mode on one HMWSSB DMA.
 
 ## Run it

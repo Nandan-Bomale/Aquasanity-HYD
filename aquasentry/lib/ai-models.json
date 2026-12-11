@@ -1,0 +1,168 @@
+{
+ "demand_forecast": {
+  "model": "Ridge regression, Fourier time features (trained from scratch)",
+  "rows": 23040,
+  "split": "time: train days 0-95, test days 108-119",
+  "test_mae_ratio": 0.0514,
+  "test_mape_pct": 8.38,
+  "test_r2": 0.9205,
+  "coef": [
+   0.0,
+   -0.049014,
+   -0.084637,
+   -0.243959,
+   -0.165875,
+   -0.048875,
+   0.059878,
+   -0.000985,
+   0.000447,
+   -0.045917
+  ],
+  "intercept": 0.756614
+ },
+ "burst_risk": {
+  "model": "Logistic regression (exported) vs Random Forest (comparison)",
+  "rows": 3000,
+  "features": [
+   "age_years",
+   "material_brittleness",
+   "diameter_mm",
+   "pressure_bar",
+   "pressure_transients_per_month",
+   "soil_corrosivity",
+   "past_leaks",
+   "dma_nrw_pct"
+  ],
+  "burst_rate": 0.208,
+  "logistic_test_auc": 0.829,
+  "logistic_test_f1": 0.418,
+  "rf_test_auc": 0.803,
+  "coef": [
+   0.844181,
+   0.378126,
+   -0.269505,
+   0.355574,
+   0.292131,
+   0.183283,
+   0.39955,
+   0.180834
+  ],
+  "intercept": -1.691404,
+  "scaler_mean": [
+   35.4434,
+   0.4496,
+   484.7857,
+   3.0569,
+   3.0214,
+   0.5042,
+   1.1857,
+   31.5402
+  ],
+  "scaler_scale": [
+   19.8668,
+   0.3511,
+   261.0842,
+   1.0967,
+   1.7194,
+   0.2844,
+   1.0949,
+   9.6018
+  ]
+ },
+ "loss_classifier": {
+  "model": "Multinomial logistic regression (trained from scratch)",
+  "rows": 6000,
+  "classes": [
+   "normal",
+   "leak",
+   "meter_fault",
+   "unauthorised"
+  ],
+  "features": [
+   "night_flow_ratio",
+   "flow_residual_pct",
+   "pressure_drop_bar",
+   "billed_ratio",
+   "consumption_variance"
+  ],
+  "test_accuracy": 0.968,
+  "test_macro_f1": 0.966,
+  "confusion": [
+   [
+    310,
+    0,
+    3,
+    0
+   ],
+   [
+    0,
+    310,
+    0,
+    5
+   ],
+   [
+    1,
+    0,
+    273,
+    15
+   ],
+   [
+    0,
+    3,
+    12,
+    268
+   ]
+  ],
+  "coef": [
+   [
+    -2.434465,
+    -3.312017,
+    -1.873604,
+    3.845556,
+    -1.548635
+   ],
+   [
+    3.287129,
+    3.070647,
+    3.79158,
+    0.962165,
+    -0.556806
+   ],
+   [
+    -2.11091,
+    -1.445892,
+    -2.382073,
+    -2.979218,
+    -0.520967
+   ],
+   [
+    1.258246,
+    1.687262,
+    0.464097,
+    -1.828503,
+    2.626408
+   ]
+  ],
+  "intercept": [
+   -3.954025,
+   0.611581,
+   0.407094,
+   2.935351
+  ],
+  "scaler_mean": [
+   0.2829,
+   11.0973,
+   0.0961,
+   0.6731,
+   0.379
+  ],
+  "scaler_scale": [
+   0.1344,
+   9.901,
+   0.1328,
+   0.1539,
+   0.1827
+  ]
+ },
+ "note": "All models trained from scratch on physics-informed simulated telemetry (HMWSSB DMA data is not public). No external APIs. Coefficients exported for in-browser inference; metrics are held-out test results on simulated data."
+}

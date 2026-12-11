@@ -24,7 +24,7 @@ Then run **"slow leak in HITEC City 220 L/min"** — detection takes longer. "Bi
 are easy. Slow seeps are the real enemy, and that's what minimum-night-flow analysis is
 for." Toggle PRV modulation to show FAVAD pressure management cutting leak flow ~25%.
 
-**3. AI model & data (60 s)** — `/model`
+**3. AI suite (60 s)** — `/ai` (then Daily AI Audit `/report`)
 "We trained on 23,040 hourly records across 8 DMAs, 120 days, strict time split — no
 shuffling, no leakage. Isolation Forest cold-start: F1 55.7%, because a utility on day
 one has no labels. After field crews confirm alerts, Random Forest: F1 91.6%, precision
